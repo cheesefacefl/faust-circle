@@ -97,18 +97,20 @@
     const reelEls = [0, 1, 2].map((i) => document.getElementById(`r${i}`));
 
     let credits = START_CREDITS;
-    betEl.textContent = `$${BET}`;
+    let spinning = false;
+    betEl.textContent = `${BET}`;
     updateCredits();
 
     addBtn.addEventListener("click", () => {
       credits += 20;
       updateCredits();
       msg("Added $20.");
-      spinBtn.disabled = false;
+      spinBtn.disabled = spinning;
     });
 
     spinBtn.addEventListener("click", async () => {
-      if (credits < BET) return;
+      if (spinning || credits < BET) return;
+      spinning = true;
       credits -= BET;
       updateCredits();
       spinBtn.disabled = true;
@@ -125,13 +127,14 @@
         const win = payout * BET;
         credits += win;
         updateCredits();
-        messages.push(`You won $${win} (${payout}×)!`);
+        messages.push(`You won ${win} (${payout}×)!`);
         messageType = "win";
       } else {
         messages.push("No win. Try again!");
       }
 
       const broke = credits < BET;
+      spinning = false;
       spinBtn.disabled = broke;
       if (broke) {
         messages.push("You’re out of credits. Hit +$20 to keep playing.");
@@ -141,7 +144,7 @@
     });
 
     function updateCredits() {
-      creditsEl.textContent = `$${credits}`;
+      creditsEl.textContent = `${credits}`;
     }
 
     function weightedPick() {
