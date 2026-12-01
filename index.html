@@ -98,7 +98,7 @@
 
     let credits = START_CREDITS;
     let spinning = false;
-    betEl.textContent = `${BET}`;
+    betEl.textContent = `$${BET}`;
     updateCredits();
 
     addBtn.addEventListener("click", () => {
@@ -127,7 +127,7 @@
         const win = payout * BET;
         credits += win;
         updateCredits();
-        messages.push(`You won ${win} (${payout}×)!`);
+        messages.push(`You won $${win} (${payout}×)!`);
         messageType = "win";
       } else {
         messages.push("No win. Try again!");
@@ -144,7 +144,7 @@
     });
 
     function updateCredits() {
-      creditsEl.textContent = `${credits}`;
+      creditsEl.textContent = `$${credits}`;
     }
 
     function weightedPick() {
